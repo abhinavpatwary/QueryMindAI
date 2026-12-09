@@ -1,0 +1,6 @@
+{
+  "name": "QueryCart: AI Sales Analyst",
+  "description": "Natural-language Text-to-SQL business intelligence analyst with SQLite, sqlglot safety guardrails, Plotly charts, and swappable Gemini, OpenAI, and Ollama LLM adapters.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

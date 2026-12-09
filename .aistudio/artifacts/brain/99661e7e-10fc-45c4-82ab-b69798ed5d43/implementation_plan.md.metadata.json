@@ -1,0 +1,6 @@
+{
+  "summary":  "Architecture and phased implementation plan for QueryCart: AI Sales Analyst, covering the 12-table SQLite e-commerce database, swappable Gemini/OpenAI/Ollama LLM adapter, sqlglot read-only SQL guardrail, clean light BI Streamlit workspace, and 4-phase mentorship delivery roadmap.",
+  "updatedAt":  "2026-11-26T19:33:09.852763715Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

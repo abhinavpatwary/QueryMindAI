@@ -1,0 +1,352 @@
+[
+  {
+    "id": "Q01",
+    "difficulty": "easy",
+    "question": "How many total customers are registered in the database?",
+    "expected_sql": "SELECT COUNT(*) AS total_customers FROM customers;",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q02",
+    "difficulty": "easy",
+    "question": "How many product categories exist?",
+    "expected_sql": "SELECT COUNT(*) AS category_count FROM categories;",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q03",
+    "difficulty": "easy",
+    "question": "How many active products are currently in the catalog?",
+    "expected_sql": "SELECT COUNT(*) AS active_products FROM products WHERE is_active = 1;",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q04",
+    "difficulty": "easy",
+    "question": "What is the total number of non-cancelled orders?",
+    "expected_sql": "SELECT COUNT(*) AS valid_orders FROM orders WHERE status != 'cancelled';",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q05",
+    "difficulty": "easy",
+    "question": "What is the average unit price of active products?",
+    "expected_sql": "SELECT ROUND(AVG(unit_price), 2) AS avg_unit_price FROM products WHERE is_active = 1;",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q06",
+    "difficulty": "easy",
+    "question": "How many customers belong to each customer segment?",
+    "expected_sql": "SELECT segment, COUNT(*) AS customer_count FROM customers GROUP BY segment ORDER BY customer_count DESC;",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q07",
+    "difficulty": "easy",
+    "question": "What is the order count broken down by order status?",
+    "expected_sql": "SELECT status, COUNT(*) AS order_count FROM orders GROUP BY status ORDER BY order_count DESC;",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q08",
+    "difficulty": "easy",
+    "question": "How many shipments were handled by each carrier?",
+    "expected_sql": "SELECT carrier, COUNT(*) AS shipment_count FROM shipments GROUP BY carrier ORDER BY shipment_count DESC;",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q09",
+    "difficulty": "easy",
+    "question": "What is the total refund amount across all returns?",
+    "expected_sql": "SELECT ROUND(SUM(refund_amount), 2) AS total_refunds FROM returns;",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q10",
+    "difficulty": "easy",
+    "question": "What is the count of returns by return reason?",
+    "expected_sql": "SELECT reason, COUNT(*) AS return_count FROM returns GROUP BY reason ORDER BY return_count DESC;",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q11",
+    "difficulty": "easy",
+    "question": "How many suppliers come from each country?",
+    "expected_sql": "SELECT country, COUNT(*) AS supplier_count FROM suppliers GROUP BY country ORDER BY supplier_count DESC;",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q12",
+    "difficulty": "easy",
+    "question": "What is the total stock quantity held across each warehouse location?",
+    "expected_sql": "SELECT warehouse_location, SUM(stock_qty) AS total_stock FROM inventory GROUP BY warehouse_location ORDER BY total_stock DESC;",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q13",
+    "difficulty": "easy",
+    "question": "How many active coupons are configured by discount type?",
+    "expected_sql": "SELECT discount_type, COUNT(*) AS active_coupons FROM coupons WHERE is_active = 1 GROUP BY discount_type;",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q14",
+    "difficulty": "easy",
+    "question": "What is the count of payments by payment method?",
+    "expected_sql": "SELECT payment_method, COUNT(*) AS payment_count FROM payments GROUP BY payment_method ORDER BY payment_count DESC;",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q15",
+    "difficulty": "easy",
+    "question": "How many product reviews exist for each star rating from 1 to 5?",
+    "expected_sql": "SELECT rating, COUNT(*) AS review_count FROM reviews GROUP BY rating ORDER BY rating ASC;",
+    "order_sensitive": true
+  },
+  {
+    "id": "Q16",
+    "difficulty": "medium",
+    "question": "What is total gross revenue and unit count by product category for non-cancelled orders?",
+    "expected_sql": "SELECT c.name AS category, ROUND(SUM(oi.line_total), 2) AS revenue, SUM(oi.quantity) AS units_sold FROM order_items oi JOIN orders o ON o.id = oi.order_id JOIN products p ON p.id = oi.product_id JOIN categories c ON c.id = p.category_id WHERE o.status != 'cancelled' GROUP BY c.id, c.name ORDER BY revenue DESC;",
+    "order_sensitive": true
+  },
+  {
+    "id": "Q17",
+    "difficulty": "medium",
+    "question": "Show monthly order count and total sales amount across all non-cancelled orders.",
+    "expected_sql": "SELECT strftime('%Y-%m', order_date) AS month, COUNT(*) AS orders, ROUND(SUM(total_amount), 2) AS revenue FROM orders WHERE status != 'cancelled' GROUP BY strftime('%Y-%m', order_date) ORDER BY month ASC;",
+    "order_sensitive": true
+  },
+  {
+    "id": "Q18",
+    "difficulty": "medium",
+    "question": "Which top 10 customers spent the most across non-cancelled orders?",
+    "expected_sql": "SELECT c.name AS customer, c.segment, COUNT(o.id) AS order_count, ROUND(SUM(o.total_amount), 2) AS total_spend FROM customers c JOIN orders o ON o.customer_id = c.id WHERE o.status != 'cancelled' GROUP BY c.id, c.name, c.segment ORDER BY total_spend DESC LIMIT 10;",
+    "order_sensitive": true
+  },
+  {
+    "id": "Q19",
+    "difficulty": "medium",
+    "question": "Which 10 products generated the highest gross line total revenue in non-cancelled orders?",
+    "expected_sql": "SELECT p.name AS product, ROUND(SUM(oi.line_total), 2) AS revenue, SUM(oi.quantity) AS units_sold FROM order_items oi JOIN orders o ON o.id = oi.order_id JOIN products p ON p.id = oi.product_id WHERE o.status != 'cancelled' GROUP BY p.id, p.name ORDER BY revenue DESC LIMIT 10;",
+    "order_sensitive": true
+  },
+  {
+    "id": "Q20",
+    "difficulty": "medium",
+    "question": "What is the average product rating and review count for each category?",
+    "expected_sql": "SELECT c.name AS category, COUNT(rv.id) AS review_count, ROUND(AVG(rv.rating), 2) AS avg_rating FROM reviews rv JOIN products p ON p.id = rv.product_id JOIN categories c ON c.id = p.category_id GROUP BY c.id, c.name ORDER BY avg_rating DESC;",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q21",
+    "difficulty": "medium",
+    "question": "Which coupons were used in the most non-cancelled orders and what discount did they provide?",
+    "expected_sql": "SELECT cp.code, COUNT(o.id) AS orders_used, ROUND(SUM(o.discount_amount), 2) AS total_discount FROM coupons cp JOIN orders o ON o.coupon_id = cp.id WHERE o.status != 'cancelled' GROUP BY cp.id, cp.code ORDER BY orders_used DESC;",
+    "order_sensitive": true
+  },
+  {
+    "id": "Q22",
+    "difficulty": "medium",
+    "question": "Which active products currently have stock quantity at or below their reorder level?",
+    "expected_sql": "SELECT p.sku, p.name, i.warehouse_location, i.stock_qty, i.reorder_level FROM inventory i JOIN products p ON p.id = i.product_id WHERE p.is_active = 1 AND i.stock_qty <= i.reorder_level ORDER BY (i.reorder_level - i.stock_qty) DESC;",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q23",
+    "difficulty": "medium",
+    "question": "What is the average transit time in days and shipment count by carrier for delivered shipments?",
+    "expected_sql": "SELECT carrier, COUNT(*) AS delivered_shipments, ROUND(AVG(julianday(delivered_at) - julianday(shipped_at)), 2) AS avg_transit_days FROM shipments WHERE delivery_status = 'delivered' AND shipped_at IS NOT NULL AND delivered_at IS NOT NULL GROUP BY carrier ORDER BY avg_transit_days ASC;",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q24",
+    "difficulty": "medium",
+    "question": "How much gross revenue and how many orders came from each customer segment?",
+    "expected_sql": "SELECT c.segment, COUNT(o.id) AS order_count, ROUND(SUM(o.total_amount), 2) AS revenue FROM customers c JOIN orders o ON o.customer_id = c.id WHERE o.status != 'cancelled' GROUP BY c.segment ORDER BY revenue DESC;",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q25",
+    "difficulty": "medium",
+    "question": "Which top 10 US states generated the most non-cancelled order revenue?",
+    "expected_sql": "SELECT c.state, COUNT(o.id) AS orders, ROUND(SUM(o.total_amount), 2) AS revenue FROM customers c JOIN orders o ON o.customer_id = c.id WHERE o.status != 'cancelled' GROUP BY c.state ORDER BY revenue DESC LIMIT 10;",
+    "order_sensitive": true
+  },
+  {
+    "id": "Q26",
+    "difficulty": "medium",
+    "question": "How many products and what average unit price does each supplier provide?",
+    "expected_sql": "SELECT s.name AS supplier, COUNT(p.id) AS product_count, ROUND(AVG(p.unit_price), 2) AS avg_unit_price FROM suppliers s JOIN products p ON p.supplier_id = s.id GROUP BY s.id, s.name ORDER BY product_count DESC, supplier ASC;",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q27",
+    "difficulty": "medium",
+    "question": "What is the total payment amount grouped by payment status and payment method?",
+    "expected_sql": "SELECT payment_method, payment_status, COUNT(*) AS tx_count, ROUND(SUM(amount), 2) AS total_amount FROM payments GROUP BY payment_method, payment_status ORDER BY total_amount DESC;",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q28",
+    "difficulty": "medium",
+    "question": "What is the average order value across all non-cancelled orders by customer segment?",
+    "expected_sql": "SELECT c.segment, ROUND(AVG(o.total_amount), 2) AS avg_order_value FROM orders o JOIN customers c ON c.id = o.customer_id WHERE o.status != 'cancelled' GROUP BY c.segment ORDER BY avg_order_value DESC;",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q29",
+    "difficulty": "medium",
+    "question": "How many delayed shipments exist per carrier?",
+    "expected_sql": "SELECT carrier, COUNT(*) AS delayed_shipments FROM shipments WHERE delivery_status = 'delayed' GROUP BY carrier ORDER BY delayed_shipments DESC;",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q30",
+    "difficulty": "medium",
+    "question": "Which 10 products have the highest average rating among products with at least 10 reviews?",
+    "expected_sql": "SELECT p.name AS product, COUNT(rv.id) AS reviews, ROUND(AVG(rv.rating), 2) AS avg_rating FROM products p JOIN reviews rv ON rv.product_id = p.id GROUP BY p.id, p.name HAVING reviews >= 10 ORDER BY avg_rating DESC, reviews DESC LIMIT 10;",
+    "order_sensitive": true
+  },
+  {
+    "id": "Q31",
+    "difficulty": "medium",
+    "question": "What is the total approved or processed refund amount by return reason?",
+    "expected_sql": "SELECT reason, COUNT(*) AS returns_count, ROUND(SUM(refund_amount), 2) AS total_refund FROM returns WHERE status IN ('approved', 'processed') GROUP BY reason ORDER BY total_refund DESC;",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q32",
+    "difficulty": "medium",
+    "question": "How many non-cancelled orders occurred in each calendar year and what was their total revenue?",
+    "expected_sql": "SELECT strftime('%Y', order_date) AS year, COUNT(*) AS orders, ROUND(SUM(total_amount), 2) AS revenue FROM orders WHERE status != 'cancelled' GROUP BY strftime('%Y', order_date) ORDER BY year ASC;",
+    "order_sensitive": true
+  },
+  {
+    "id": "Q33",
+    "difficulty": "medium",
+    "question": "Which 5 product categories have the most products below or at reorder level?",
+    "expected_sql": "SELECT c.name AS category, COUNT(*) AS low_stock_skus FROM inventory i JOIN products p ON p.id = i.product_id JOIN categories c ON c.id = p.category_id WHERE p.is_active = 1 AND i.stock_qty <= i.reorder_level GROUP BY c.id, c.name ORDER BY low_stock_skus DESC, category ASC LIMIT 5;",
+    "order_sensitive": true
+  },
+  {
+    "id": "Q34",
+    "difficulty": "medium",
+    "question": "What percentage of non-cancelled orders used a coupon code?",
+    "expected_sql": "SELECT ROUND(100.0 * SUM(CASE WHEN coupon_id IS NOT NULL THEN 1 ELSE 0 END) / COUNT(*), 2) AS coupon_usage_pct FROM orders WHERE status != 'cancelled';",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q35",
+    "difficulty": "medium",
+    "question": "What is the total shipping cost collected per year for non-cancelled orders?",
+    "expected_sql": "SELECT strftime('%Y', order_date) AS year, ROUND(SUM(shipping_cost), 2) AS total_shipping FROM orders WHERE status != 'cancelled' GROUP BY strftime('%Y', order_date) ORDER BY year ASC;",
+    "order_sensitive": true
+  },
+  {
+    "id": "Q36",
+    "difficulty": "hard",
+    "question": "What was net revenue (non-cancelled orders minus approved or processed return refunds) over the last 90 days anchored to MAX(order_date)?",
+    "expected_sql": "WITH anchor AS (SELECT MAX(order_date) AS max_dt FROM orders), gross AS (SELECT COALESCE(SUM(o.total_amount), 0) AS gross_rev FROM orders o, anchor a WHERE o.status != 'cancelled' AND o.order_date >= datetime(a.max_dt, '-90 days')), ret AS (SELECT COALESCE(SUM(r.refund_amount), 0) AS refund_rev FROM returns r JOIN orders o ON o.id = r.order_id, anchor a WHERE r.status IN ('approved', 'processed') AND o.status != 'cancelled' AND o.order_date >= datetime(a.max_dt, '-90 days')) SELECT ROUND(gross.gross_rev - ret.refund_rev, 2) AS net_revenue FROM gross, ret;",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q37",
+    "difficulty": "hard",
+    "question": "What is the overall return rate percentage across non-cancelled orders?",
+    "expected_sql": "SELECT ROUND(100.0 * COUNT(CASE WHEN status = 'returned' THEN 1 END) / NULLIF(COUNT(CASE WHEN status != 'cancelled' THEN 1 END), 0), 2) AS return_rate_pct FROM orders;",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q38",
+    "difficulty": "hard",
+    "question": "Which 10 products with at least 20 ordered items had the highest return rate percentage?",
+    "expected_sql": "SELECT p.name AS product, COUNT(DISTINCT oi.order_id) AS orders_count, COUNT(DISTINCT r.id) AS returns_count, ROUND(100.0 * COUNT(DISTINCT r.id) / NULLIF(COUNT(DISTINCT oi.order_id), 0), 2) AS return_rate_pct FROM order_items oi JOIN orders o ON o.id = oi.order_id JOIN products p ON p.id = oi.product_id LEFT JOIN returns r ON r.order_item_id = oi.id WHERE o.status != 'cancelled' GROUP BY p.id, p.name HAVING orders_count >= 20 ORDER BY return_rate_pct DESC, orders_count DESC LIMIT 10;",
+    "order_sensitive": true
+  },
+  {
+    "id": "Q39",
+    "difficulty": "hard",
+    "question": "What is the estimated gross margin (revenue minus unit_cost * quantity) by product category for non-cancelled orders?",
+    "expected_sql": "SELECT c.name AS category, ROUND(SUM(oi.line_total - p.unit_cost * oi.quantity), 2) AS gross_margin FROM order_items oi JOIN orders o ON o.id = oi.order_id JOIN products p ON p.id = oi.product_id JOIN categories c ON c.id = p.category_id WHERE o.status != 'cancelled' GROUP BY c.id, c.name ORDER BY gross_margin DESC;",
+    "order_sensitive": true
+  },
+  {
+    "id": "Q40",
+    "difficulty": "hard",
+    "question": "How many customers are repeat buyers with at least 2 non-cancelled orders vs one-time buyers?",
+    "expected_sql": "WITH cust_orders AS (SELECT customer_id, COUNT(*) AS cnt FROM orders WHERE status != 'cancelled' GROUP BY customer_id) SELECT CASE WHEN cnt >= 2 THEN 'Repeat Buyer' ELSE 'One-Time Buyer' END AS buyer_type, COUNT(*) AS customer_count FROM cust_orders GROUP BY buyer_type ORDER BY customer_count DESC;",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q41",
+    "difficulty": "hard",
+    "question": "Show top 10 suppliers ranked by total revenue from non-cancelled order items.",
+    "expected_sql": "SELECT s.name AS supplier, ROUND(SUM(oi.line_total), 2) AS revenue, SUM(oi.quantity) AS units_sold FROM order_items oi JOIN orders o ON o.id = oi.order_id JOIN products p ON p.id = oi.product_id JOIN suppliers s ON s.id = p.supplier_id WHERE o.status != 'cancelled' GROUP BY s.id, s.name ORDER BY revenue DESC LIMIT 10;",
+    "order_sensitive": true
+  },
+  {
+    "id": "Q42",
+    "difficulty": "hard",
+    "question": "Compare November-December holiday order volume against January-February order volume for non-cancelled orders.",
+    "expected_sql": "SELECT CASE WHEN strftime('%m', order_date) IN ('11', '12') THEN 'Holiday (Nov-Dec)' WHEN strftime('%m', order_date) IN ('01', '02') THEN 'Early Year (Jan-Feb)' ELSE 'Other Months' END AS season_bucket, COUNT(*) AS orders, ROUND(SUM(total_amount), 2) AS revenue FROM orders WHERE status != 'cancelled' AND strftime('%m', order_date) IN ('01', '02', '11', '12') GROUP BY season_bucket ORDER BY orders DESC;",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q43",
+    "difficulty": "hard",
+    "question": "What is the category revenue share percentage across all non-cancelled order items?",
+    "expected_sql": "WITH cat_rev AS (SELECT c.name AS category, SUM(oi.line_total) AS revenue FROM order_items oi JOIN orders o ON o.id = oi.order_id JOIN products p ON p.id = oi.product_id JOIN categories c ON c.id = p.category_id WHERE o.status != 'cancelled' GROUP BY c.id, c.name), tot AS (SELECT SUM(revenue) AS grand_total FROM cat_rev) SELECT cat_rev.category, ROUND(cat_rev.revenue, 2) AS revenue, ROUND(100.0 * cat_rev.revenue / tot.grand_total, 2) AS share_pct FROM cat_rev, tot ORDER BY revenue DESC;",
+    "order_sensitive": true
+  },
+  {
+    "id": "Q44",
+    "difficulty": "hard",
+    "question": "Which 10 active low-stock products generated the most revenue in non-cancelled orders?",
+    "expected_sql": "SELECT p.sku, p.name AS product, i.stock_qty, i.reorder_level, ROUND(SUM(oi.line_total), 2) AS revenue FROM inventory i JOIN products p ON p.id = i.product_id JOIN order_items oi ON oi.product_id = p.id JOIN orders o ON o.id = oi.order_id WHERE p.is_active = 1 AND i.stock_qty <= i.reorder_level AND o.status != 'cancelled' GROUP BY p.id, p.sku, p.name, i.stock_qty, i.reorder_level ORDER BY revenue DESC LIMIT 10;",
+    "order_sensitive": true
+  },
+  {
+    "id": "Q45",
+    "difficulty": "hard",
+    "question": "What was total category revenue over the last 12 months anchored to MAX(order_date)?",
+    "expected_sql": "SELECT c.name AS category, ROUND(SUM(oi.line_total), 2) AS revenue FROM order_items oi JOIN orders o ON o.id = oi.order_id JOIN products p ON p.id = oi.product_id JOIN categories c ON c.id = p.category_id WHERE o.status != 'cancelled' AND o.order_date >= date((SELECT MAX(order_date) FROM orders), '-12 months') GROUP BY c.id, c.name ORDER BY revenue DESC;",
+    "order_sensitive": true
+  },
+  {
+    "id": "Q46",
+    "difficulty": "hard",
+    "question": "How does average product rating compare between returned order items vs non-returned items at category level?",
+    "expected_sql": "SELECT c.name AS category, COUNT(DISTINCT r.id) AS total_returns, ROUND(AVG(rv.rating), 2) AS avg_rating FROM categories c JOIN products p ON p.category_id = c.id LEFT JOIN reviews rv ON rv.product_id = p.id LEFT JOIN order_items oi ON oi.product_id = p.id LEFT JOIN returns r ON r.order_item_id = oi.id GROUP BY c.id, c.name ORDER BY total_returns DESC;",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q47",
+    "difficulty": "hard",
+    "question": "Which top 5 customer cities have the highest average order value with at least 20 non-cancelled orders?",
+    "expected_sql": "SELECT c.city, c.state, COUNT(o.id) AS orders, ROUND(AVG(o.total_amount), 2) AS avg_order_value FROM customers c JOIN orders o ON o.customer_id = c.id WHERE o.status != 'cancelled' GROUP BY c.city, c.state HAVING orders >= 20 ORDER BY avg_order_value DESC LIMIT 5;",
+    "order_sensitive": true
+  },
+  {
+    "id": "Q48",
+    "difficulty": "hard",
+    "question": "How many orders had a failed or refunded payment status vs paid status?",
+    "expected_sql": "SELECT payment_status, COUNT(DISTINCT order_id) AS order_count, ROUND(SUM(amount), 2) AS total_amount FROM payments GROUP BY payment_status ORDER BY order_count DESC;",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q49",
+    "difficulty": "hard",
+    "question": "Compare revenue from orders with coupons vs orders without coupons for non-cancelled orders.",
+    "expected_sql": "SELECT CASE WHEN coupon_id IS NOT NULL THEN 'With Coupon' ELSE 'No Coupon' END AS coupon_group, COUNT(*) AS orders, ROUND(AVG(total_amount), 2) AS avg_order_value, ROUND(SUM(total_amount), 2) AS total_revenue FROM orders WHERE status != 'cancelled' GROUP BY coupon_group ORDER BY total_revenue DESC;",
+    "order_sensitive": false
+  },
+  {
+    "id": "Q50",
+    "difficulty": "hard",
+    "question": "Which 5 months had the highest net order revenue after subtracting approved or processed refunds?",
+    "expected_sql": "WITH monthly_gross AS (SELECT strftime('%Y-%m', order_date) AS month, SUM(total_amount) AS gross FROM orders WHERE status != 'cancelled' GROUP BY strftime('%Y-%m', order_date)), monthly_ret AS (SELECT strftime('%Y-%m', o.order_date) AS month, SUM(r.refund_amount) AS refunds FROM returns r JOIN orders o ON o.id = r.order_id WHERE r.status IN ('approved', 'processed') AND o.status != 'cancelled' GROUP BY strftime('%Y-%m', o.order_date)) SELECT mg.month, ROUND(mg.gross - COALESCE(mr.refunds, 0), 2) AS net_revenue FROM monthly_gross mg LEFT JOIN monthly_ret mr ON mr.month = mg.month ORDER BY net_revenue DESC LIMIT 5;",
+    "order_sensitive": true
+  }
+]

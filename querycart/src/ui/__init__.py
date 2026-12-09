@@ -1,0 +1,1 @@
+"""QueryCart Streamlit UI package."""

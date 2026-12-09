@@ -1,0 +1,16 @@
+services:
+  querycart:
+    build: .
+    container_name: querycart-ai
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    volumes:
+      - querycart_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  querycart_data:

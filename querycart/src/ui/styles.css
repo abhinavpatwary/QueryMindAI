@@ -1,0 +1,405 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --qc-bg: #0B1120;
+  --qc-surface: #131C31;
+  --qc-surface-hover: #19243D;
+  --qc-border: rgba(148, 163, 184, 0.16);
+  --qc-border-strong: rgba(148, 163, 184, 0.28);
+  --qc-text: #F8FAFC;
+  --qc-text-muted: #94A3B8;
+  --qc-accent: #6366F1;
+  --qc-accent-hover: #4F46E5;
+  --qc-accent-soft: rgba(99, 102, 241, 0.14);
+  --qc-pos: #22C55E;
+  --qc-neg: #EF4444;
+  --qc-code-bg: #080D19;
+  --qc-radius: 12px;
+}
+
+/* Global Typography */
+html, body, [class*="css"], .stApp {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+code, pre, kbd, samp,
+.stCodeBlock code,
+[data-testid="stCode"] code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Main App Canvas & Responsive Container */
+[data-testid="stAppViewContainer"] {
+  background-color: var(--qc-bg) !important;
+  color: var(--qc-text) !important;
+}
+
+[data-testid="stHeader"] {
+  background-color: transparent !important;
+}
+
+[data-testid="stMainBlockContainer"],
+.main .block-container {
+  max-width: 1120px;
+  padding-top: 1.75rem !important;
+  padding-bottom: 3rem !important;
+  padding-left: 2rem !important;
+  padding-right: 2rem !important;
+}
+
+/* Sidebar Shell */
+[data-testid="stSidebar"] {
+  background-color: var(--qc-surface) !important;
+  border-right: 1px solid var(--qc-border) !important;
+}
+
+[data-testid="stSidebar"] * {
+  color: var(--qc-text);
+}
+
+.qc-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.25rem 0 1rem 0;
+  border-bottom: 1px solid var(--qc-border);
+  margin-bottom: 1rem;
+}
+
+.qc-brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: var(--qc-accent);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
+}
+
+.qc-brand-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--qc-text);
+}
+
+.qc-section-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--qc-text-muted);
+  margin: 1rem 0 0.45rem 0;
+}
+
+/* Page Header */
+.qc-page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--qc-border);
+}
+
+.qc-page-title {
+  margin: 0;
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--qc-text);
+  line-height: 1.2;
+}
+
+.qc-page-subtitle {
+  margin: 0.35rem 0 0 0;
+  font-size: 0.92rem;
+  color: var(--qc-text-muted);
+  line-height: 1.5;
+}
+
+.qc-meta-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--qc-text-muted);
+  white-space: nowrap;
+}
+
+/* Cards & Surface Containers */
+.qc-card {
+  background-color: var(--qc-surface);
+  border: 1px solid var(--qc-border);
+  border-radius: var(--qc-radius);
+  padding: 1.25rem 1.35rem;
+  margin-bottom: 1rem;
+}
+
+.qc-insight-card {
+  background-color: var(--qc-surface);
+  border: 1px solid var(--qc-border-strong);
+  border-radius: var(--qc-radius);
+  padding: 1.15rem 1.35rem;
+  margin-bottom: 1rem;
+}
+
+.qc-insight-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--qc-accent);
+  margin-bottom: 0.4rem;
+}
+
+.qc-insight-text {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--qc-text);
+  margin: 0;
+}
+
+.qc-question-bubble {
+  background-color: var(--qc-accent-soft);
+  border: 1px solid rgba(99, 102, 241, 0.28);
+  border-radius: var(--qc-radius);
+  padding: 0.85rem 1.1rem;
+  margin: 1rem 0 0.85rem 0;
+  color: var(--qc-text);
+  font-size: 0.96rem;
+  font-weight: 500;
+}
+
+/* Empty, Loading & Status States */
+.qc-empty-hero {
+  background-color: var(--qc-surface);
+  border: 1px solid var(--qc-border);
+  border-radius: var(--qc-radius);
+  padding: 2rem 1.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.qc-empty-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--qc-text);
+  margin: 0 0 0.45rem 0;
+}
+
+.qc-empty-body {
+  font-size: 0.94rem;
+  color: var(--qc-text-muted);
+  margin: 0;
+  line-height: 1.55;
+  max-width: 64ch;
+}
+
+.qc-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0.75rem 0;
+}
+
+.qc-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--qc-border);
+  background-color: var(--qc-surface);
+  font-size: 0.84rem;
+  color: var(--qc-text-muted);
+}
+
+.qc-step-active {
+  border-color: var(--qc-accent);
+  background-color: var(--qc-accent-soft);
+  color: var(--qc-text);
+  font-weight: 600;
+}
+
+.qc-step-done {
+  color: var(--qc-text);
+  border-color: var(--qc-border-strong);
+}
+
+.qc-error-card {
+  background-color: var(--qc-surface);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  border-radius: var(--qc-radius);
+  padding: 1.1rem 1.3rem;
+  margin: 0.75rem 0;
+}
+
+.qc-error-title {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--qc-text);
+  margin: 0 0 0.35rem 0;
+}
+
+.qc-error-next {
+  font-size: 0.88rem;
+  color: var(--qc-text-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* KPI Cards & Delta Colors (Strictly Positive / Negative) */
+.qc-kpi-card {
+  background-color: var(--qc-surface);
+  border: 1px solid var(--qc-border);
+  border-radius: var(--qc-radius);
+  padding: 1.05rem 1.2rem;
+  margin-bottom: 0.75rem;
+}
+
+.qc-kpi-label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--qc-text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.qc-kpi-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--qc-text);
+  line-height: 1.2;
+}
+
+.qc-kpi-delta {
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--qc-text-muted);
+}
+
+.qc-delta-pos {
+  color: var(--qc-pos) !important;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.qc-delta-neg {
+  color: var(--qc-neg) !important;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* Streamlit Input & Button Refinements */
+.stTextArea textarea,
+.stTextInput input {
+  background-color: var(--qc-surface) !important;
+  color: var(--qc-text) !important;
+  border: 1px solid var(--qc-border-strong) !important;
+  border-radius: 10px !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+.stTextArea textarea:focus,
+.stTextInput input:focus {
+  border-color: var(--qc-accent) !important;
+  box-shadow: 0 0 0 1px var(--qc-accent) !important;
+}
+
+.stButton > button {
+  border-radius: 9px !important;
+  font-weight: 500 !important;
+  font-size: 0.86rem !important;
+  border: 1px solid var(--qc-border-strong) !important;
+  background-color: var(--qc-surface) !important;
+  color: var(--qc-text) !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease !important;
+}
+
+.stButton > button:hover {
+  background-color: var(--qc-surface-hover) !important;
+  border-color: var(--qc-accent) !important;
+}
+
+.stButton > button[kind="primary"] {
+  background-color: var(--qc-accent) !important;
+  border-color: var(--qc-accent) !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+}
+
+.stButton > button[kind="primary"]:hover {
+  background-color: var(--qc-accent-hover) !important;
+  border-color: var(--qc-accent-hover) !important;
+}
+
+.stDownloadButton > button {
+  border-radius: 9px !important;
+  font-weight: 500 !important;
+  font-size: 0.84rem !important;
+  border: 1px solid var(--qc-border-strong) !important;
+  background-color: var(--qc-surface) !important;
+  color: var(--qc-text) !important;
+}
+
+/* Tabs & Code Blocks */
+.stTabs [data-baseweb="tab-list"] {
+  gap: 0.35rem;
+  border-bottom: 1px solid var(--qc-border);
+}
+
+.stTabs [data-baseweb="tab"] {
+  font-size: 0.86rem !important;
+  font-weight: 500 !important;
+  color: var(--qc-text-muted) !important;
+  padding: 0.55rem 0.9rem !important;
+}
+
+.stTabs [aria-selected="true"] {
+  color: var(--qc-text) !important;
+  border-bottom-color: var(--qc-accent) !important;
+}
+
+[data-testid="stCode"] pre {
+  background-color: var(--qc-code-bg) !important;
+  border: 1px solid var(--qc-border) !important;
+  border-radius: 10px !important;
+}
+
+/* Hide Streamlit Deploy / Footer Noise */
+#MainMenu, footer, [data-testid="stDeployButton"] {
+  visibility: hidden;
+  display: none;
+}
+
+/* Responsive Mobile Layout */
+@media (max-width: 768px) {
+  [data-testid="stMainBlockContainer"],
+  .main .block-container {
+    padding-top: 1rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  .qc-page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .qc-page-title {
+    font-size: 1.35rem;
+  }
+
+  .qc-card,
+  .qc-insight-card,
+  .qc-empty-hero {
+    padding: 1rem;
+  }
+}
